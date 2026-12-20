@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIF Captioner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>GIF Captioner</h1>
+  <p class="sub">Adds a white bar with black text above your GIF. Everything happens in your browser.</p>
+  <div class="grid">
+    <div>
+      <div class="card">
+        <label for="url">GIF link</label>
+        <div class="row"><input type="text" id="url" placeholder="https://…/funny.gif" autocomplete="off"><button id="loadUrl">Load</button></div>
+        <div class="or">or</div>
+        <div class="drop" id="drop">Drop a GIF here, click to choose a file, or paste one</div>
+        <input type="file" id="file" accept="image/*" class="hide">
+        <div class="msg" id="loadMsg"></div>
+        <div class="msg" style="margin-top:4px">If a site blocks direct loading, the link is sent through the free wsrv.nl image proxy.</div>
+      </div>
+      <div class="card">
+        <label for="caption">Caption</label>
+        <textarea id="caption" placeholder="Type your caption…"></textarea>
+        <div class="opt"><label for="size" style="margin:0">Text size</label><input type="range" id="size" min="3" max="14" step="0.5" value="7"><span id="sizeV">7%</span></div>
+        <div class="opt"><input type="checkbox" id="bold"><label for="bold" style="margin:0;font-weight:normal">Bold</label></div>
+      </div>
+      <div class="card">
+        <label for="fname">File name</label>
+        <div class="row" style="align-items:center;margin-bottom:12px"><input type="text" id="fname" placeholder="my-captioned-gif" autocomplete="off"><span id="ext" style="color:var(--mut)">.gif</span></div>
+        <button class="pri" id="make" disabled style="width:100%">Create captioned GIF</button>
+        <div class="msg">The Result box with the Download button appears under the preview after you click this.</div>
+        <div class="bar" id="bar"><i id="barI"></i></div>
+        <div class="msg" id="makeMsg"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Preview</h2>
+        <div id="empty" class="empty">Load a GIF to see it with the caption bar.</div>
+        <div class="stage hide" id="stage"><canvas id="barC"></canvas><img id="prev" alt="GIF preview"><video id="pvid" class="hide" muted loop autoplay playsinline></video></div>
+      </div>
+      <div class="card hide" id="resCard">
+        <h2>Result</h2>
+        <div class="stage"><img id="res" alt="Captioned result"></div>
+        <div class="row" style="margin-top:12px"><button class="pri" id="dl">Download</button><button id="share" class="hide">Get shareable link</button><span class="msg" id="dlMsg" style="margin:8px 0 0"></span></div>
+        <div class="row hide" id="shareRow" style="margin-top:12px"><input type="text" id="shareUrl" readonly><button id="copy">Copy</button></div>
+        <div class="msg hide" id="shareMsg"></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="lib/gifuct.js"></script>
+<script src="lib/gifenc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

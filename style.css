@@ -1,0 +1,35 @@
+:root{--bg:#f4f4f2;--fg:#161616;--mut:#6b6b66;--line:#d9d9d4;--card:#fff;--acc:#161616;--accfg:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#f2f2ee;--mut:#9a9a93;--line:#34342f;--card:#1e1e1c;--acc:#f2f2ee;--accfg:#141413}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 Arial,Helvetica,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card+.card{margin-top:14px}
+label{display:block;font-weight:bold;font-size:13px;margin:0 0 6px}
+.row{display:flex;gap:8px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px}
+textarea{resize:vertical;min-height:84px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:7px;padding:8px 14px}
+button.pri{background:var(--acc);color:var(--accfg);border-color:var(--acc);font-weight:bold}
+button:disabled{opacity:.45;cursor:default}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:22px 12px;text-align:center;color:var(--mut);cursor:pointer}
+.drop.over{border-color:var(--fg);color:var(--fg)}
+.or{text-align:center;color:var(--mut);font-size:12px;margin:10px 0}
+.opt{display:flex;align-items:center;gap:10px;margin-top:12px}
+.opt input[type=range]{flex:1}
+.opt span{min-width:42px;text-align:right;color:var(--mut);font-size:13px}
+.stage{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;line-height:0;max-width:100%}
+.stage canvas,.stage img,.stage video{display:block;width:100%;height:auto}
+.empty{color:var(--mut);text-align:center;padding:70px 10px;line-height:1.4}
+.msg{font-size:13px;margin-top:10px;color:var(--mut);min-height:18px}
+.msg.err{color:#c0392b}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px;display:none}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+h2{font-size:14px;margin:0 0 10px}
+.hide{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.stage .hide{display:none}
