@@ -251,4 +251,30 @@ $('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText(i.value)}catch(e){document.execCommand('copy')}
   $('copy').textContent='Copied';setTimeout(()=>{$('copy').textContent='Copy'},1500);
 };
+/* ---------- share sheet (phones, and some desktops): send the file straight to Discord etc. ---------- */
+function shareFileObj(){return S.outBlob&&new File([S.outBlob],outName(),{type:S.gif?'image/gif':'image/png'})}
+function canShareFile(){try{return !!(navigator.canShare&&S.outBlob&&navigator.canShare({files:[shareFileObj()]}))}catch(e){return false}}
+const _make=$('make').onclick;
+$('make').onclick=async function(){await _make.apply(this,arguments);$('shareFile').classList.toggle('hide',!canShareFile())};
+$('shareFile').onclick=async()=>{
+  try{await navigator.share({files:[shareFileObj()],title:outName()})}
+  catch(e){if(e&&e.name!=='AbortError')msg($('dlMsg'),'Couldn’t open the share menu. Use Download instead.',true)}
+};
+/* ---------- send without saving: share sheet / clipboard (shown only where the browser supports them) ---------- */
+function outFile(){return new File([S.outBlob],outName(),{type:S.outBlob.type})}
+try{
+  const probe=new File([new Blob(['x'],{type:'image/gif'})],'a.gif',{type:'image/gif'});
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[probe]}))$('send').classList.remove('hide');
+}catch(e){}
+try{if(window.ClipboardItem&&ClipboardItem.supports&&ClipboardItem.supports('image/gif'))$('copyGif').classList.remove('hide')}catch(e){}
+$('send').onclick=async()=>{
+  if(!S.outBlob)return;
+  try{await navigator.share({files:[outFile()]})}
+  catch(e){if(e&&e.name!=='AbortError')msg($('dlMsg'),'Couldn’t open the share sheet. Use Download instead.',true)}
+};
+$('copyGif').onclick=async()=>{
+  if(!S.outBlob)return;
+  try{await navigator.clipboard.write([new ClipboardItem({[S.outBlob.type]:S.outBlob})]);msg($('dlMsg'),'Copied. Paste it into Discord.')}
+  catch(e){msg($('dlMsg'),'Couldn’t copy. Use Download instead.',true)}
+};
 })();
